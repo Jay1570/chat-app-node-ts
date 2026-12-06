@@ -3,7 +3,7 @@ import { Result } from "@/types/Result.js";
 import { validationError } from "@/core/resultHandlers.js";
 import { normalizeZodError } from "@/utils/formatters.js";
 
-export const validatePayload = <T extends z.ZodSchema>(
+export const validatePayload = <T extends z.ZodType>(
     schema: T,
     payload: unknown,
 ): Result<z.infer<T>> => {

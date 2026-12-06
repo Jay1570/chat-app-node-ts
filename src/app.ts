@@ -11,7 +11,7 @@ import { AppError } from "@/types/Result.js";
 import { requestContextMiddleware } from "@/middlewares/requestContext.middleware.js";
 import { logger } from "@/core/logger.js";
 import { HttpStatusCode } from "@/config/HttpStatusCodes.js";
-import { upgradeWebSocket } from "hono/bun";
+import { upgradeWebSocket } from "@hono/bun";
 import { authenticateWebSocket } from "@/middlewares/authenticate.middleware.js";
 import {
     registerConnection,

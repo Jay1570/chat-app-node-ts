@@ -9,6 +9,7 @@ if (!Bun.env.JWT_SECRET) {
 const env = {
     NODE_ENV: Bun.env.NODE_ENV,
     LOG_TO_FILE: Bun.env.LOG_TO_FILE,
+    LOG_LEVEL: Bun.env.LOG_LEVEL,
     DB_URL: Bun.env.DB_URL,
     PORT: Bun.env.PORT,
     JWT_SECRET: Bun.env.JWT_SECRET,

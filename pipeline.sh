@@ -56,6 +56,6 @@ bun run build
 # Step 7: Reload PM2
 STEP="PM2 Reload"
 echo "♻️ Reloading PM2..."
-pm2 reload ecosystem.config.cjs || pm2 start ecosystem.config.cjs
+pm2 restart ecosystem.config.cjs || pm2 start ecosystem.config.cjs
 
 echo "✅ Deployment completed successfully!"

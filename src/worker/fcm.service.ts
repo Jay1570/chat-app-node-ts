@@ -1,5 +1,5 @@
 import { initializeApp, getApps, cert } from "firebase-admin/app";
-import { getMessaging, MulticastMessage } from "firebase-admin/messaging";
+import { FidMulticastMessage, getMessaging } from "firebase-admin/messaging";
 import db from "@/db/db.js";
 import { and, eq, gt, inArray } from "drizzle-orm";
 import {
@@ -37,14 +37,14 @@ export const sendFcmNotification = async (
             ),
         );
 
-    const tokens = devices
+    const fids = devices
         .map((d) => d.fcmToken)
         .filter((t): t is string => t !== null);
 
-    if (tokens.length === 0) return;
+    if (fids.length === 0) return;
 
-    const message: MulticastMessage = {
-        tokens,
+    const message: FidMulticastMessage = {
+        fids,
         notification: {
             title: payload.title,
             body: payload.body,
@@ -75,15 +75,12 @@ export const sendFcmNotification = async (
         if (!resp.success) {
             // const errorCode = resp.error?.code;
             if (resp.error?.httpResponse?.status == 404) {
-                tokensToRemove.push(tokens[idx]!);
+                tokensToRemove.push(fids[idx]!);
             } else {
-                console.error(
-                    `FCM failed for token ${tokens[idx]}:`,
-                    resp.error,
-                );
+                console.error(`FCM failed for token ${fids[idx]}:`, resp.error);
             }
         } else {
-            logger.debug(`FCM finished for token ${tokens[idx]}:`, resp);
+            logger.debug(`FCM finished for token ${fids[idx]}:`, resp);
         }
     });
 
